@@ -1,6 +1,6 @@
 {
   "name": "pool-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Persian personal finance desktop app with local SQLite storage",
   "main": "main.cjs",
   "author": "Pool",
