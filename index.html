@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="description" content="مدیریت مالی شخصی برای درآمدهای پروژه‌ای">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<title>Pool — مدیریت مالی شخصی</title>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">پ</span><span><b>Pool</b><small>مدیریت مالی شخصی</small></span></a>
+  <nav id="side-nav">
+    <button class="nav-item active" data-page="overview"><i>◫</i> نمای کلی</button>
+    <button class="nav-item" data-page="transactions"><i>⇄</i> تراکنش‌ها</button>
+    <button class="nav-item" data-page="projects"><i>▣</i> پروژه‌ها و درآمد</button>
+    <button class="nav-item" data-page="goals"><i>◎</i> اهداف مالی</button>
+    <button class="nav-item" data-page="planner"><i>✳</i> برنامه‌ریز هوشمند</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="sync-dot"></span><span id="storage-status">ذخیره روی این دستگاه</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow" id="today-label"></div><h1 id="page-title">نمای کلی</h1></div><div class="top-actions"><button class="btn btn-ghost" id="export-btn">خروجی پشتیبان</button><button class="btn btn-primary" id="quick-add">＋ ثبت تراکنش</button><button class="mobile-menu" id="mobile-menu">☰</button></div></header>
+<section id="page-overview" class="page active">
+  <div class="welcome"><div><div class="eyebrow light">تصویر واقعی پولت</div><h2>پولت رو آگاهانه مدیریت کن.</h2><p>درآمد پروژه‌ای، خرج‌های روزمره و هدف‌های آینده؛ همه یک‌جا.</p></div><div class="welcome-symbol">◈</div></div>
+  <div class="stats-grid">
+    <article class="stat-card"><span>موجودی خالص ثبت‌شده</span><strong id="net-balance">۰ تومان</strong><small>موجودی اولیه + درآمد − هزینه</small></article>
+    <article class="stat-card"><span>درآمد دریافتی این ماه</span><strong id="month-income">۰ تومان</strong><small>فقط پولی که واقعاً دریافت شده</small></article>
+    <article class="stat-card"><span>هزینه این ماه</span><strong id="month-expense">۰ تومان</strong><small>بر اساس تاریخ ثبت تراکنش</small></article>
+    <article class="stat-card accent-card"><span>طلب باز از مشتری‌ها</span><strong id="receivables">۰ تومان</strong><small>مانده تسویه پروژه‌ها</small></article>
+  </div>
+  <div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>جریان پول</h3><p>شش ماه اخیر، بر اساس تراکنش‌های ثبت‌شده</p></div><span class="pill">ماهانه</span></div><div id="cashflow-chart" class="chart"></div></article>
+  <article class="panel"><div class="panel-head"><div><h3>تقسیم‌بندی هزینه‌ها</h3><p>این ماه کجا پول خرج شده؟</p></div></div><div id="category-breakdown" class="breakdown empty">هنوز هزینه‌ای ثبت نشده.</div></article></div>
+  <div class="content-grid lower-grid"><article class="panel"><div class="panel-head"><div><h3>آخرین فعالیت‌ها</h3><p>آخرین تغییرات مالی</p></div><button class="text-btn" data-goto="transactions">همه تراکنش‌ها ←</button></div><div id="recent-list" class="list"></div></article>
+  <article class="panel"><div class="panel-head"><div><h3>بینش مالی</h3><p>تحلیل بر اساس داده‌های خودت</p></div><span class="spark">✳</span></div><div id="insights" class="insights"></div></article></div>
+</section>
+<section id="page-transactions" class="page"><div class="toolbar"><div><h2>دفتر تراکنش‌ها</h2><p>هر ورودی و خروجی را ثبت کن تا تحلیل‌ها دقیق شوند.</p></div><button class="btn btn-primary" data-modal="transaction-modal">＋ تراکنش جدید</button></div><div class="filters"><input id="tx-search" placeholder="جست‌وجو در شرح و دسته‌بندی…"><select id="tx-type"><option value="all">همه انواع</option><option value="income">درآمد</option><option value="expense">هزینه</option><option value="transfer">انتقال</option></select><select id="tx-month"><option value="all">همه تاریخ‌ها</option></select></div><div class="panel table-panel"><div id="transaction-list" class="list"></div></div></section>
+<section id="page-projects" class="page"><div class="toolbar"><div><h2>پروژه‌ها و درآمد</h2><p>مبلغ قرارداد، دریافتی‌ها و مانده تسویه را جدا نگه دار.</p></div><button class="btn btn-primary" data-modal="project-modal">＋ پروژه جدید</button></div><div id="project-list" class="cards-grid"></div></section>
+<section id="page-goals" class="page"><div class="toolbar"><div><h2>اهداف مالی</h2><p>برای هر هدف مبلغ و مهلت مشخص کن؛ برنامه پس‌انداز محاسبه می‌شود.</p></div><button class="btn btn-primary" data-modal="goal-modal">＋ هدف جدید</button></div><div id="goal-list" class="cards-grid"></div></section>
+<section id="page-planner" class="page"><div class="planner-intro"><span class="planner-icon">✳</span><div><div class="eyebrow">POOL FINANCIAL PLANNER</div><h2>برنامه‌ریز مالی</h2><p>پیشنهادها بر اساس تراکنش‌ها، پروژه‌ها و هدف‌های ثبت‌شده محاسبه می‌شوند؛ نه حدس و وعده.</p></div></div><div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>وضعیت قابل خرج</h3><p>با توجه به ذخیره اضطراری و تعهدات نزدیک</p></div></div><div class="big-number" id="spendable">۰ تومان</div><div id="spendable-note" class="muted">برای محاسبه، موجودی اولیه و هزینه‌های آینده را ثبت کن.</div><div class="field-row"><label>ذخیره اضطراری دلخواه (تومان)<input id="reserve-input" type="number" min="0" step="100000"></label><button class="btn btn-secondary" id="save-reserve">ذخیره</button></div></article>
+<article class="panel"><div class="panel-head"><div><h3>شبیه‌ساز تصمیم</h3><p>قبل از خرید یا تفریح اثرش را بررسی کن.</p></div></div><label>هزینه موردنظر (تومان)<input id="scenario-amount" type="number" min="0" placeholder="مثلاً ۵۰۰۰۰۰۰"></label><label>شرح تصمیم<input id="scenario-label" placeholder="مثلاً خرید هدفون یا کافه رفتن"></label><button class="btn btn-primary full" id="run-scenario">بررسی این تصمیم</button><div id="scenario-result" class="result-box">مبلغ را وارد کن تا اثر تقریبی آن بررسی شود.</div></article></div><article class="panel ask-panel"><div class="panel-head"><div><h3>از وضعیت مالی‌ات بپرس</h3><p>سؤال‌های آماده و پاسخ مبتنی بر داده‌های ثبت‌شده</p></div></div><div class="prompt-chips"><button data-question="چقدر درآمد دریافت کردم و چقدر هزینه داشتم؟">خلاصه دخل‌وخرج</button><button data-question="برای رسیدن به هدف‌هایم چقدر باید کنار بگذارم؟">برنامه اهداف</button><button data-question="وضعیت پروژه‌ها و طلب‌هایم چطور است؟">طلب پروژه‌ها</button><button data-question="کدام دسته هزینه‌ام بیشتر است؟">تحلیل هزینه‌ها</button></div><div class="chat-row"><input id="planner-question" placeholder="مثلاً آیا الان می‌توانم سفر بروم؟"><button class="btn btn-primary" id="ask-planner">تحلیل</button></div><div id="planner-answer" class="answer-box">هنوز سؤالی نپرسیدی.</div></article></section>
+</main></div>
+<div class="modal-backdrop" id="modal-backdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h3 id="modal-title"></h3><button class="icon-btn" id="close-modal">×</button></div><div id="modal-content"></div></div></div>
+<input type="file" id="import-file" accept="application/json" hidden><div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
