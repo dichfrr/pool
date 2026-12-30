@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111827"><meta name="description" content="مدیریت مالی شخصی برای درآمدهای پروژه‌ای">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
 <title>Pool — مدیریت مالی شخصی</title>
 </head>
 <body>
@@ -17,10 +17,10 @@
     <button class="nav-item" data-page="goals"><i>◎</i> اهداف مالی</button>
     <button class="nav-item" data-page="planner"><i>✳</i> برنامه‌ریز هوشمند</button>
   </nav>
-  <div class="sidebar-bottom"><span class="sync-dot"></span><span id="storage-status">ذخیره روی این دستگاه</span></div>
+  <div class="sidebar-bottom"><span class="sync-dot"></span><span id="storage-status">ذخیره در دیتابیس کامپیوتر</span></div>
 </aside>
 <main class="main">
-<header class="topbar"><div><div class="eyebrow" id="today-label"></div><h1 id="page-title">نمای کلی</h1></div><div class="top-actions"><button class="btn btn-ghost" id="cloud-btn">همگام‌سازی ابری</button><button class="btn btn-ghost" id="import-btn">بازیابی پشتیبان</button><button class="btn btn-ghost" id="export-btn">خروجی پشتیبان</button><button class="btn btn-primary" id="quick-add">＋ ثبت تراکنش</button><button class="mobile-menu" id="mobile-menu">☰</button></div></header>
+<header class="topbar"><div><div class="eyebrow" id="today-label"></div><h1 id="page-title">نمای کلی</h1></div><div class="top-actions"><button class="btn btn-ghost" id="import-btn">بازیابی پشتیبان</button><button class="btn btn-ghost" id="export-btn">خروجی پشتیبان</button><button class="btn btn-primary" id="quick-add">＋ ثبت تراکنش</button><button class="mobile-menu" id="mobile-menu">☰</button></div></header>
 <section id="page-overview" class="page active">
   <div class="welcome"><div><div class="eyebrow light">تصویر واقعی پولت</div><h2>پولت رو آگاهانه مدیریت کن.</h2><p>درآمد پروژه‌ای، خرج‌های روزمره و هدف‌های آینده؛ همه یک‌جا.</p></div><div class="welcome-symbol">◈</div></div>
   <div class="stats-grid">
@@ -42,5 +42,5 @@
 </main></div>
 <div class="modal-backdrop" id="modal-backdrop"><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h3 id="modal-title"></h3><button class="icon-btn" id="close-modal">×</button></div><div id="modal-content"></div></div></div>
 <input type="file" id="import-file" accept="application/json" hidden><div id="toast" class="toast" role="status"></div>
-<script src="app.js"></script><script src="cloud-sync.js"></script>
+<script src="app.js"></script>
 </body></html>
