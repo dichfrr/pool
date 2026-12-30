@@ -7,11 +7,12 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis --publish never",
+    "dist:win": "electron-builder --win nsis",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
-    "sql.js": "^1.13.0"
+    "sql.js": "^1.13.0",
+    "electron-updater": "^6.6.2"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -53,6 +54,13 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Pool"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "dichfrr",
+        "repo": "pool"
+      }
+    ]
   }
 }
