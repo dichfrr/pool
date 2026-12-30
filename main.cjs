@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, Menu } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const initSqlJs = require('sql.js');
+app.setName('Pool');
 
 let database;
 let databasePath;
