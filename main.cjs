@@ -2,6 +2,8 @@ const { app, BrowserWindow, ipcMain, Menu } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const initSqlJs = require('sql.js');
+const { autoUpdater } = require('electron-updater');
+const { dialog } = require('electron');
 app.setName('Pool');
 
 let database;
@@ -51,6 +53,40 @@ function readData() {
   return JSON.parse(result[0].values[0][0]);
 }
 
+function configureAutoUpdates() {
+  if (!app.isPackaged) return;
+
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+
+  autoUpdater.on('error', (error) => {
+    console.error('Pool update error:', error);
+  });
+
+  autoUpdater.on('update-downloaded', async (info) => {
+    const result = await dialog.showMessageBox({
+      type: 'info',
+      title: 'به‌روزرسانی Pool آماده است',
+      message: `نسخه ${info.version} دانلود شد.`,
+      detail: 'برای نصب به‌روزرسانی، برنامه اکنون بسته و دوباره اجرا می‌شود. اطلاعات مالی شما روی همین کامپیوتر باقی می‌ماند.',
+      buttons: ['راه‌اندازی مجدد و نصب', 'بعداً'],
+      defaultId: 0,
+      cancelId: 1,
+      noLink: true
+    });
+    if (result.response === 0) {
+      autoUpdater.quitAndInstall(false, true);
+    }
+  });
+
+  // Give the main window time to appear before contacting GitHub Releases.
+  setTimeout(() => {
+    autoUpdater.checkForUpdates().catch((error) => {
+      console.error('Pool update check failed:', error);
+    });
+  }, 5000);
+}
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1440,
@@ -90,6 +126,7 @@ app.whenReady().then(async () => {
     await openDatabase();
     Menu.setApplicationMenu(null);
     createWindow();
+    configureAutoUpdates();
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow();
     });
