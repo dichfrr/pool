@@ -1,9 +1,13 @@
 (()=>{'use strict';
+async function start(){
 const $=id=>document.getElementById(id),K='pool.finance.v1',today=()=>new Date().toISOString().slice(0,10),fmt=n=>new Intl.NumberFormat('fa-IR').format(Math.round(n||0))+' تومان',id=()=>crypto.randomUUID();
-let db;try{db=JSON.parse(localStorage.getItem(K))}catch(e){}if(!db||!Array.isArray(db.transactions))db={transactions:[],projects:[],goals:[],reserve:0,openingBalance:0};db.projects=db.projects||[];db.goals=db.goals||[];
+let db;
+if(window.poolDesktop){db=await window.poolDesktop.loadData();}
+else{try{db=JSON.parse(localStorage.getItem(K))}catch(e){}}
+if(!db||!Array.isArray(db.transactions))db={transactions:[],projects:[],goals:[],reserve:0,openingBalance:0};db.projects=db.projects||[];db.goals=db.goals||[];
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),month=s=>(s||today()).slice(0,7),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const income=()=>sum(db.transactions.filter(x=>x.type==='income'),x=>x.amount),expense=()=>sum(db.transactions.filter(x=>x.type==='expense'),x=>x.amount),net=()=>(Number(db.openingBalance)||0)+income()-expense(),receivable=()=>sum(db.projects,p=>Math.max(0,p.total-sum(p.payments||[],x=>x.amount))),mTx=()=>db.transactions.filter(x=>month(x.date)===month(today()));
-function save(){localStorage.setItem(K,JSON.stringify(db));render();window.dispatchEvent(new Event('pool:datachange'))}
+function save(){if(window.poolDesktop){window.poolDesktop.saveData(db).catch(e=>toast('خطا در ذخیره دیتابیس: '+e.message));}else{localStorage.setItem(K,JSON.stringify(db));}render();window.dispatchEvent(new Event('pool:datachange'))}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function date(s){return new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'short',day:'numeric'}).format(new Date((s||today())+'T12:00:00'))}
 function row(t){return '<div class="tx-row"><div class="tx-main"><span class="tx-icon">'+(t.type==='income'?'↙':'↗')+'</span><div><div class="tx-title">'+esc(t.title)+'</div><div class="tx-sub">'+esc(t.category||'')+' · '+date(t.date)+'</div></div></div><div class="tx-amount '+(t.type==='income'?'positive':'negative')+'">'+(t.type==='income'?'+':'−')+' '+fmt(t.amount)+'</div><button class="text-btn" data-del="'+t.id+'">حذف</button></div>'}
@@ -34,4 +38,6 @@ $('run-scenario').onclick=()=>{let n=+$('scenario-amount').value||0,a=net()-db.r
 $('import-file').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.transactions)||!Array.isArray(x.projects)||!Array.isArray(x.goals))throw 0;if(confirm('اطلاعات فعلی جایگزین شود؟')){db=x;save();toast('بازیابی شد')}}catch(_){toast('فایل معتبر نیست')}};r.readAsText(f);e.target.value=''};
 window.PoolApp={getData:()=>JSON.parse(JSON.stringify(db)),replaceData:data=>{if(!data||!Array.isArray(data.transactions)||!Array.isArray(data.projects)||!Array.isArray(data.goals))throw new Error('Invalid backup');db={...data};save()}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
+}
+start().catch(error=>{console.error(error);document.body.innerHTML='<main style="font-family:sans-serif;padding:40px;direction:rtl"><h2>Pool اجرا نشد</h2><p>بارگذاری دیتابیس محلی ناموفق بود.</p><pre></pre></main>';document.querySelector('pre').textContent=error.message;});
 })();
